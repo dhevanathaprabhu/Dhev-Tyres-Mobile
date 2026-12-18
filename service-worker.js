@@ -1,5 +1,6 @@
 
-const CACHE_NAME = "dhev-tyres-v2";
+const CACHE_NAME = "dhev-tyres-v3";
+
 const APP_FILES = [
     "./",
     "./index.html",
@@ -21,7 +22,7 @@ self.addEventListener("activate", (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames
-                    .filter((name) => name !== CACHE_NAME)
+                    .filter((name) => name.startsWith("dhev-tyres-") && name !== CACHE_NAME)
                     .map((name) => caches.delete(name))
             );
         })
@@ -37,11 +38,10 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(request.url);
 
-    // Do not cache API responses or music files.
+    // Never cache cloud API requests
     if (
         url.origin !== self.location.origin ||
-        url.pathname.includes("/api/") ||
-        url.pathname.includes("/storage/")
+        url.pathname.includes("/api/")
     ) {
         return;
     }
