@@ -3,96 +3,149 @@
 
 <head>
     <title>Dhev Tyres</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+    
+        body {
+            margin: 0;
+            padding: 12px;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+        }
+    
+        h2 {
+            text-align: center;
+            font-size: 22px;
+            margin: 12px 0 18px;
+        }
+    
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+    
+        table {
+            width: 100%;
+            min-width: 480px;
+            border-collapse: collapse;
+        }
+    
+        th,
+        td {
+            padding: 12px 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+    
+        th {
+            background: #333;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+    
+        tbody tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+    
+        tbody tr:hover {
+            background: rgba(215, 215, 215, 0.3);
+        }
+    
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+    
+            h2 {
+                font-size: 20px;
+                margin: 10px 0 15px;
+            }
+    
+            th,
+            td {
+                padding: 10px 7px;
+                font-size: 12px;
+            }
+    
+            table {
+                min-width: 450px;
+            }
+        }
+    </style>
 </head>
-<style>
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        /* margin-left: 5px; */
-        /* margin-right: 5px; */
-    }
 
-    th,
-    td {
-        padding: 10px;
-        border: 1px solid #ddd;
-        text-align: center;
-    }
 
-    th {
-        background: #333;
-        color: white;
-        position: sticky;
-        top: 0;
-    }
-
-    tr:hover {
-        background: rgba(215, 215, 215, 0.3);
-
-    }
-    h2{
-        text-align: center;
-    }
-</style>
 
 <body>
 
-    <h2 >Dhev Tyres</h2>
+    <h2>Dhev Tyres</h2>
 
-    <!-- <button onclick="loadTyres()">Load Tyres</button> -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>HSN Code</th>
+                    <th>Brand</th>
+                    <th>Size</th>
+                    <th>Stock</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>HSN Code</th>
-                <th>Brand</th>
-                <th>Size</th>
-                <th>Stock</th>
-                <th>Price</th>
-            </tr>
-        </thead>
+            <tbody id="tyre-list"></tbody>
+        </table>
+    </div>
 
-        <tbody id="tyre-list"></tbody>
-    </table>
 
-    <script>
-        const API_URL = "https://tyre-server.onrender.com/api/data/";
 
-        let tyres = [];
+<script>
+    const API_URL = "https://tyre-server.onrender.com/api/data/";
 
-        const tyreList = document.getElementById("tyre-list");
+    let tyres = [];
 
-        async function loadTyres() {
-            try {
-                const response = await fetch(API_URL);
+    const tyreList = document.getElementById("tyre-list");
 
-                if (!response.ok) {
-                    throw new Error("Failed to fetch cloud data");
-                }
+    async function loadTyres() {
+        try {
+            const response = await fetch(API_URL);
 
-                const data = await response.json();
+            if (!response.ok) {
+                throw new Error("Failed to fetch cloud data");
+            }
 
-                tyres = data;
+            const data = await response.json();
 
-                console.log("Cloud tyres:", tyres);
+            tyres = data;
 
-                tyreList.innerHTML = "";
+            console.log("Cloud tyres:", tyres);
 
-                // Loop through every tyre
-                tyres.forEach(tyre => {
+            tyreList.innerHTML = "";
 
-                    const bprice = parseFloat(tyre.bprice) || 0;
-                    const profit = parseFloat(tyre.profit) || 0;
+            // Loop through every tyre
+            tyres.forEach(tyre => {
 
-                    const sellingPrice = bprice + (bprice * profit / 100);
+                const bprice = parseFloat(tyre.bprice) || 0;
+                const profit = parseFloat(tyre.profit) || 0;
 
-                    const brandDisplay = (tyre.brand || "").toUpperCase();
-                    const sizeDisplay = (tyre.size || "").toUpperCase();
-                    const tubeDisplay = tyre.tube ? `-${tyre.tube}` : "";
+                const sellingPrice = bprice + (bprice * profit / 100);
 
-                    const row = document.createElement("tr");
+                const brandDisplay = (tyre.brand || "").toUpperCase();
+                const sizeDisplay = (tyre.size || "").toUpperCase();
+                const tubeDisplay = tyre.tube ? `-${tyre.tube}` : "";
 
-                    row.innerHTML = `
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
                         <td>${tyre.hsn || ""}</td>
                         <td>${brandDisplay}</td>
                         <td>${sizeDisplay}${tubeDisplay}</td>
@@ -100,17 +153,17 @@
                         <td>₹${sellingPrice.toFixed(2)}</td>
                     `;
 
-                    tyreList.appendChild(row);
+                tyreList.appendChild(row);
 
-                });
+            });
 
-            } catch (error) {
-                console.error("Error:", error);
-                alert("Unable to load cloud data.");
-            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Unable to load cloud data.");
         }
-        loadTyres();
-    </script>
+    }
+    loadTyres();
+</script>
 
 </body>
 
