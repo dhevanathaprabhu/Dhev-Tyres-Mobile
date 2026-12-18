@@ -3,6 +3,11 @@
 
 <head>
     <title>Dhev Tyres</title>
+    <link rel="manifest" href="./manifest.json">
+
+    <meta name="theme-color" content="#1db954">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         * {
             box-sizing: border-box;
@@ -163,6 +168,14 @@
         }
     }
     loadTyres();
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(reg => console.log("Service Worker registered:", reg.scope))
+                .catch(err => console.error("Service Worker error:", err));
+        });
+    }
 </script>
 
 </body>
