@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dhev Tyres</title>
+</head>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        /* margin-left: 5px; */
+        /* margin-right: 5px; */
+    }
+
+    th,
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    th {
+        background: #333;
+        color: white;
+        position: sticky;
+        top: 0;
+    }
+
+    tr:hover {
+        background: rgba(215, 215, 215, 0.3);
+
+    }
+    h2{
+        text-align: center;
+    }
+</style>
+
+<body>
+
+    <h2 >Dhev Tyres</h2>
+
+    <!-- <button onclick="loadTyres()">Load Tyres</button> -->
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>HSN Code</th>
+                <th>Brand</th>
+                <th>Size</th>
+                <th>Stock</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+
+        <tbody id="tyre-list"></tbody>
+    </table>
+
+    <script>
+        const API_URL = "https://tyre-server.onrender.com/api/data/";
+
+        let tyres = [];
+
+        const tyreList = document.getElementById("tyre-list");
+
+        async function loadTyres() {
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch cloud data");
+                }
+
+                const data = await response.json();
+
+                tyres = data;
+
+                console.log("Cloud tyres:", tyres);
+
+                tyreList.innerHTML = "";
+
+                // Loop through every tyre
+                tyres.forEach(tyre => {
+
+                    const bprice = parseFloat(tyre.bprice) || 0;
+                    const profit = parseFloat(tyre.profit) || 0;
+
+                    const sellingPrice = bprice + (bprice * profit / 100);
+
+                    const brandDisplay = (tyre.brand || "").toUpperCase();
+                    const sizeDisplay = (tyre.size || "").toUpperCase();
+                    const tubeDisplay = tyre.tube ? `-${tyre.tube}` : "";
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${tyre.hsn || ""}</td>
+                        <td>${brandDisplay}</td>
+                        <td>${sizeDisplay}${tubeDisplay}</td>
+                        <td>${tyre.stock || 0}</td>
+                        <td>₹${sellingPrice.toFixed(2)}</td>
+                    `;
+
+                    tyreList.appendChild(row);
+
+                });
+
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Unable to load cloud data.");
+            }
+        }
+        loadTyres();
+    </script>
+
+</body>
+
+</html>
