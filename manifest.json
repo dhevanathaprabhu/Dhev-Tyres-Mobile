@@ -1,8 +1,8 @@
 
 {
-  "name": "Dhev Player",
-  "short_name": "Dhev Player",
-  "description": "Your personal music player",
+  "name": "Dhev Tyres",
+  "short_name": "Dhev Tyres",
+  "description": "Inventory App",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
