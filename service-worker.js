@@ -1,8 +1,8 @@
 
-const CACHE_NAME = "dhev-player-v2";
+const CACHE_NAME = "dhev-tyres-v2";
 const APP_FILES = [
     "./",
-    "./Mobile.html",
+    "./index.html",
     "./manifest.json"
 ];
 
